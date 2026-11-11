@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba Cañedo · Portfolio</title>
+<meta name="description" content="Portfolio de Alba Cañedo de la Grana, desarrolladora web full stack (Java, React, Python) con formación en IA aplicada. Oviedo, Asturias y remoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: mismo mundo visual que la portada de LinkedIn (azul marino, acento verde turquesa, etiquetas tipo código).
+   Tema único oscuro por decisión de diseño. Columna de 1040px; secciones con título en mono + contenido. */
+:root {
+  --bg: #0d1726;
+  --bg-2: #13223a;
+  --surface: #162740;
+  --ink: #e8eef5;
+  --muted: #9aabc0;
+  --line: #24395a;
+  --accent: #3fd4a8;
+  --accent-ink: #062018;
+  --chip-bg: #1b3050;
+  --display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  background: var(--bg);
+  background-image: radial-gradient(1200px 600px at 85% -10%, #1a3358 0%, transparent 60%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+img { max-width: 100%; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--mono); }
+
+/* Navegación */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(13, 23, 38, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { font-family: var(--mono); font-size: 14px; color: var(--accent); text-decoration: none; }
+nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; flex-wrap: wrap; }
+nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
+nav ul a:hover { color: var(--ink); }
+
+/* Inicio */
+.hero { padding: 80px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.hero-text { border-left: 3px solid; border-image: linear-gradient(var(--accent), #3b82f6) 1; padding-left: 28px; }
+.tag { font-family: var(--mono); font-size: 15px; color: var(--accent); }
+.hero h1 { font-size: clamp(38px, 5.6vw, 60px); line-height: 1.08; letter-spacing: -.02em; margin-top: 14px; font-weight: 700; }
+.hero .role { font-size: 20px; color: var(--ink); margin-top: 14px; font-weight: 500; }
+.hero .lead { color: var(--muted); margin-top: 16px; max-width: 58ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li { font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1px solid #2f4c78; background: var(--chip-bg); color: var(--ink); }
+.chips li.ai { border-color: #2a7f6a; background: #123a3a; }
+.hero .chips { margin-top: 22px; }
+.cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); }
+.btn:hover { filter: brightness(1.1); }
+.photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); box-shadow: 0 0 0 8px rgba(63, 212, 168, .08); }
+.where { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.where::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+/* Secciones */
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+.sec-head { margin-bottom: 28px; }
+.sec-head .tag { font-size: 14px; }
+.sec-head h2 { font-size: 32px; margin-top: 6px; font-weight: 700; letter-spacing: -.01em; }
+.sec-head p { color: var(--muted); margin-top: 8px; max-width: 65ch; }
+
+/* Sobre mí */
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+.about .prose { display: grid; gap: 14px; max-width: 62ch; align-content: start; }
+.facts { display: grid; gap: 18px; align-content: start; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.fact h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.fact ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+.fact p { color: var(--muted); font-size: 15px; }
+.fact strong { color: var(--ink); font-weight: 600; }
+
+/* Proyecto destacado */
+.featured { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+.featured .kicker { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.featured h3 { font-size: 30px; margin-top: 6px; }
+.featured .desc { color: var(--muted); margin-top: 10px; }
+.featured h4, .card h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 8px; }
+.featured ul.did { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+.links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; font-size: 15px; font-weight: 600; }
+.links .off { color: var(--muted); font-weight: 400; }
+.flow { display: grid; gap: 10px; align-content: start; }
+.flow div { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg-2); font-size: 14px; }
+.flow strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); margin-bottom: 2px; }
+.flow .arrow { border: 0; background: none; padding: 0; text-align: center; color: var(--muted); font-family: var(--mono); }
+
+/* Proyecto IA en curso */
+.soon { margin-top: 20px; border: 1px dashed #2f6f61; border-radius: 14px; padding: 24px 28px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; background: rgba(18, 58, 58, .35); }
+.soon h3 { font-size: 20px; }
+.soon p { color: var(--muted); margin-top: 6px; font-size: 15px; max-width: 65ch; }
+.pill { font-family: var(--mono); font-size: 12px; color: var(--accent); border: 1px solid #2a7f6a; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+
+/* Tarjetas de proyecto */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 36px 0 18px; }
+.filters button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+.card .type { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.card h3 { font-size: 20px; margin-top: 4px; }
+.card p.what { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.card ul.did { margin: 0; padding-left: 18px; font-size: 15px; display: grid; gap: 4px; }
+.card .chips { margin-top: 16px; }
+.card .chips li { font-size: 13px; padding: 2px 10px; }
+.card .links { margin-top: auto; padding-top: 18px; }
+.card[hidden] { display: none; }
+
+/* Más prácticas */
+.more { margin-top: 40px; }
+.more h3 { font-size: 20px; }
+.more > p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.mini a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--ink); background: var(--bg-2); }
+.mini a:hover { border-color: var(--accent); }
+.mini strong { display: block; font-size: 15px; font-weight: 600; }
+.mini span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.mini em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--accent); }
+
+/* Formación */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
+.when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.timeline h3 { font-size: 18px; font-weight: 600; }
+.timeline .org { color: var(--accent); font-size: 15px; }
+.timeline p.desc { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 65ch; }
+
+/* Contacto */
+.contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.contact .big { font-size: 28px; font-weight: 700; line-height: 1.25; max-width: 24ch; }
+.contact .big + p { color: var(--muted); margin-top: 12px; max-width: 50ch; }
+.contact dl { margin: 0; display: grid; gap: 14px; }
+.contact dt { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.contact dd { margin: 2px 0 0; font-size: 17px; overflow-wrap: anywhere; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.copy { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); cursor: pointer; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero { padding: 48px 0; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .photo { width: 128px; height: 128px; order: -1; }
+  .about, .featured, .contact { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .mini { grid-template-columns: 1fr 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .soon { grid-template-columns: 1fr; }
+  .featured { padding: 24px; }
+  nav ul { gap: 14px; }
+}
+@media (max-width: 480px) {
+  .mini { grid-template-columns: 1fr; }
+  .hero-text { padding-left: 18px; }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio">&lt;alba-cañedo /&gt;</a>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="tag">&lt;desarrollo web · IA aplicada /&gt;</p>
+      <h1>Alba Cañedo de la Grana</h1>
+      <p class="role">Desarrolladora web full stack · Java · React · Python · IA aplicada</p>
+      <p class="lead">Del frontend al backend, pensando en quien lo usa. Busco empleo o prácticas como desarrolladora web (full stack, Java, frontend o backend) o en IA aplicada.</p>
+      <ul class="chips" aria-label="Tecnologías principales">
+        <li>Java</li><li>JavaScript</li><li>React</li><li>Python</li><li>SQL</li>
+        <li class="ai">LLM</li><li class="ai">RAG</li><li class="ai">Agentes de IA</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="#contacto">Contactar</a>
+      </div>
+      <p class="where">Oviedo · Gijón · Avilés · Remoto · Disponibilidad inmediata</p>
+    </div>
+    <img class="photo" src="foto.jpg" alt="Foto de Alba Cañedo" width="220" height="220">
+  </div>
+</header>
+
+<section id="sobre-mi" aria-labelledby="h-sobre">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// sobre mí</p>
+      <h2 id="h-sobre">Sobre mí</h2>
+    </div>
+    <div class="about">
+      <div class="prose">
+        <p>Soy desarrolladora web full stack. Trabajo con Java, JavaScript, React y Python, y me estoy especializando en IA aplicada: LLM, RAG, agentes de código y Machine Learning.</p>
+        <p>Me formé en desarrollo full stack con 4Geeks Academy (360 h, 27 proyectos entregados) y en Java con LideraK mientras trabajaba. Ahora completo la especialidad oficial de Inteligencia Artificial Aplicada a la Empresa.</p>
+        <p>Antes pasé más de nueve años en Orange España, los cuatro últimos como responsable de un equipo de hasta 16 personas de atención al cliente y soporte comercial. De ahí traigo el análisis de indicadores, la resolución de incidencias y la costumbre de pensar en la persona que está al otro lado.</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <h3>Stack</h3>
+          <ul>
+            <li><strong>Frontend:</strong> HTML5, CSS3, Bootstrap, JavaScript, React (hooks, React Router, Context API)</li>
+            <li><strong>Backend:</strong> Java, Spring MVC, Hibernate, JSP/Servlets, Struts 2, Python, Flask, APIs REST, JWT</li>
+            <li><strong>Datos:</strong> SQL, SQLAlchemy</li>
+            <li><strong>IA:</strong> LLM, prompt engineering, RAG, agentes de código, Machine Learning, Deep Learning, Weka, Orange Data Mining</li>
+            <li><strong>Herramientas:</strong> Git/GitHub, Jest, POO, arquitectura MVC</li>
+          </ul>
+        </div>
+        <div class="fact">
+          <h3>Experiencia</h3>
+          <p><strong>Responsable de equipo</strong> · Orange España Servicios de Telemarketing · 05/2022 – 07/2026 (en la empresa desde 03/2017)</p>
+        </div>
+        <div class="fact">
+          <h3>Idiomas</h3>
+          <p>Español nativo · Inglés B2 (Cambridge B2 First) · Alemán B1 (WiDaF) · Chino HSK 3 · Italiano A1</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" aria-labelledby="h-proyectos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// proyectos</p>
+      <h2 id="h-proyectos">Proyectos</h2>
+      <p>Proyectos del bootcamp Full Stack de 4Geeks Academy (27 de 27 entregados). Cada uno enlaza a su código en GitHub.</p>
+    </div>
+
+    <article class="featured" aria-labelledby="h-sc">
+      <div>
+        <p class="kicker">Proyecto final · Full stack · Equipo de 3 · 2025</p>
+        <h3 id="h-sc">SportConnect</h3>
+        <p class="desc">Web social para crear eventos deportivos y apuntarse a ellos. Cada evento muestra el tiempo previsto en el lugar donde se juega. La hicimos desde cero un equipo de tres personas.</p>
+        <h4>Mi parte</h4>
+        <ul class="did">
+          <li>Endpoint <span class="mono">/api/weather</span> en Flask (ruta, controlador y servicio) que consulta la API de Stormglass: temperatura, precipitaciones y nubosidad.</li>
+          <li>Geolocalización con Nominatim (OpenStreetMap): a partir de la dirección del evento obtiene la ciudad y actualiza el clima.</li>
+          <li>Formulario de creación de eventos y tarjeta de evento en React con los datos del tiempo.</li>
+          <li>Perfil de usuario: ver datos y editar nombre y deportes.</li>
+          <li>Barra de navegación pública y acceso al registro.</li>
+          <li>Trabajo con ramas, pull requests y resolución de conflictos en Git/GitHub.</li>
+        </ul>
+        <ul class="chips" style="margin-top:20px" aria-label="Tecnologías">
+          <li>React</li><li>Flask</li><li>SQLAlchemy</li><li>APIs REST</li><li>Stormglass</li><li>Nominatim</li><li>Bootstrap</li><li>Git/GitHub</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/4GeeksAcademy/SportConnect">Código en GitHub ↗</a>
+          <span class="off">Demo: no publicada</span>
+        </div>
+      </div>
+      <div class="flow" aria-label="Cómo llega el clima a cada evento">
+        <div><strong>1 · React</strong>La usuaria crea un evento con su dirección</div>
+        <div class="arrow">↓</div>
+        <div><strong>2 · Nominatim</strong>Dirección → ciudad y coordenadas</div>
+        <div class="arrow">↓</div>
+        <div><strong>3 · Flask /api/weather</strong>Consulta a Stormglass</div>
+        <div class="arrow">↓</div>
+        <div><strong>4 · Tarjeta del evento</strong>Temperatura, lluvia y nubosidad</div>
+      </div>
+    </article>
+
+    <div class="soon" aria-labelledby="h-ia">
+      <div>
+        <h3 id="h-ia">Web con blog y RSS para una empresa de eventos temáticos</h3>
+        <p>Proyecto del curso de Inteligencia Artificial Aplicada a la Empresa: crear una empresa desde cero, con su web y su blog, hecho con herramientas de IA. Aquí estará el enlace en cuanto lo publique.</p>
+      </div>
+      <span class="pill">En desarrollo</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar proyectos">
+      <button type="button" id="f-all" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" id="f-full" data-filter="full" aria-pressed="false">Full stack</button>
+      <button type="button" id="f-front" data-filter="front" aria-pressed="false">Frontend</button>
+      <button type="button" id="f-back" data-filter="back" aria-pressed="false">Backend y datos</button>
+      <button type="button" id="f-test" data-filter="test" aria-pressed="false">Testing</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-cat="full">
+        <p class="type">Full stack</p>
+        <h3>Autenticación JWT con Flask y React</h3>
+        <p class="what">Registro, inicio de sesión y una página privada a la que solo se entra con un token válido.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Endpoints <span class="mono">/signup</span> y <span class="mono">/login</span>, con contraseñas cifradas con Bcrypt.</li>
+          <li>Generación del token con Flask-JWT-Extended y ruta privada en React.</li>
+          <li>Token guardado en sessionStorage y barra de navegación que cambia según la sesión.</li>
+        </ul>
+        <ul class="chips"><li>Flask</li><li>JWT</li><li>Bcrypt</li><li>React</li><li>React Router</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg----Autenticaci-n-JWT-con-Flask-y-React.js">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="front">
+        <p class="type">Frontend · consume API</p>
+        <h3>Lista de contactos con React y Context</h3>
+        <p class="what">Agenda que crea, edita y borra contactos guardados en una API externa.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Peticiones GET, POST, PUT y DELETE a la API de contactos de 4Geeks.</li>
+          <li>Estado global con Context y useReducer (acciones y reducer propios).</li>
+          <li>Edición con los datos del contacto precargados y modal de confirmación.</li>
+        </ul>
+        <ul class="chips"><li>React</li><li>Context API</li><li>useReducer</li><li>Fetch</li><li>React Router</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg--Lista-de-Contactos-React-Context">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="front">
+        <p class="type">Frontend · consume API</p>
+        <h3>Blog de Star Wars</h3>
+        <p class="what">Catálogo de personajes y planetas de Star Wars con página de detalle y lista de favoritos.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Datos obtenidos de SWAPI (swapi.tech).</li>
+          <li>Tarjetas y páginas de detalle con React Router.</li>
+          <li>Favoritos compartidos entre páginas con Context y useReducer.</li>
+        </ul>
+        <ul class="chips"><li>React</li><li>React Router</li><li>Context API</li><li>Fetch</li><li>Bootstrap</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg--Blog-de-Starwars">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="back">
+        <p class="type">Backend · API REST</p>
+        <h3>API REST de Star Wars</h3>
+        <p class="what">API con usuarios, personajes, planetas y favoritos, pensada para alimentar un blog como el anterior.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Modelos User, People, Planet y Favorite con SQLAlchemy y sus migraciones.</li>
+          <li>Endpoints GET de listados y detalle, y de favoritos del usuario.</li>
+          <li>Endpoints POST y DELETE para añadir y quitar planetas y personajes favoritos.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>APIs REST</li><li>SQL</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg--API-REST-de-StarWars---2">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="front">
+        <p class="type">Frontend · consume API</p>
+        <h3>Todolist con React y Fetch</h3>
+        <p class="what">Lista de tareas que, al abrirse, carga las tareas guardadas en una API.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Petición GET a la API de tareas de 4Geeks con Fetch y useEffect, con control de errores.</li>
+          <li>Añadir tareas con Enter y borrarlas desde el botón que aparece al pasar el ratón.</li>
+        </ul>
+        <ul class="chips"><li>React</li><li>Hooks</li><li>Fetch</li><li>JavaScript</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg----Todolist-usando-React-y-Fetch">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="back">
+        <p class="type">Backend · API REST</p>
+        <h3>API de lista de tareas con Flask</h3>
+        <p class="what">Primera API propia: guarda, devuelve y elimina tareas.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Endpoints GET, POST y DELETE sobre <span class="mono">/todos</span>.</li>
+          <li>Respuestas en JSON.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>Flask</li><li>APIs REST</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg--API---Lista-de-tareas-con-Python-y-Flask">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="back">
+        <p class="type">Datos · Modelado</p>
+        <h3>Modelo de datos de Instagram</h3>
+        <p class="what">Diseño de la base de datos de una red social tipo Instagram, con su diagrama.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Tablas User, Post, Comment y Follower con SQLAlchemy.</li>
+          <li>Relaciones con claves foráneas, incluida la de seguidores entre usuarios.</li>
+          <li>Diagrama generado a partir de los modelos.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>SQLAlchemy</li><li>SQL</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg----Modelo-de-Datos-de-Instagram">Código ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="test">
+        <p class="type">Testing</p>
+        <h3>Pruebas unitarias con Jest</h3>
+        <p class="what">Tests de un conversor de divisas en JavaScript.</p>
+        <h4>Qué hice</h4>
+        <ul class="did">
+          <li>Pruebas de las conversiones euro → dólar, dólar → yen y yen → libra.</li>
+          <li>Uso de <span class="mono">toBe</span> y <span class="mono">toBeCloseTo</span> para comparar decimales.</li>
+        </ul>
+        <ul class="chips"><li>JavaScript</li><li>Jest</li></ul>
+        <div class="links"><a href="https://github.com/4GeeksAcademy/Alba-cdlg---prueba-unitaria-de-Javascript-con-Jest">Código ↗</a></div>
+      </article>
+    </div>
+
+    <div class="more">
+      <h3>Más prácticas del bootcamp</h3>
+      <p>Ejercicios más cortos con los que aprendí cada herramienta.</p>
+      <div class="mini">
+        <a href="https://github.com/4GeeksAcademy/Albacdlg---Modelo-de-Datos-del-blog-de-StarWars"><em>Datos</em><strong>Modelo de datos del blog de Star Wars</strong><span>SQLAlchemy · relaciones</span></a>
+        <a href="https://github.com/4GeeksAcademy/Alba-cdlg----Landing-Page--React---2"><em>React</em><strong>Landing page</strong><span>Componentes: navbar, jumbotron, tarjetas y pie</span></a>
+        <a href="https://github.com/4GeeksAcademy/Alba-cdlg---Todolist-usando-React"><em>React</em><strong>Todolist</strong><span>Estado con hooks</span></a>
+        <a href="https://github.com/4GeeksAcademy/Alba-cdlg----Contador-Simple"><em>React</em><strong>Contador simple</strong><span>Contador con aviso al llegar a una cifra</span></a>
+        <a href="https://github.com/4GeeksAcademy/Alba-cdlg----Semaforo"><em>React</em><strong>Semáforo</strong><span>Estado y estilos condicionales</span></a>
+        <a href="https://github.com/4GeeksAcademy/vanillajs-hello---Alba-cdlg---Generador-de-Cartas-Aleatorias"><em>JavaScript</em><strong>Generador de cartas</strong><span>Carta aleatoria con botón y temporizador</span></a>
+        <a href="https://github.com/4GeeksAcademy/Mejor-legibilidad-de-c-digo----Generador-de-excusas-2---Albacdlg"><em>JavaScript</em><strong>Generador de excusas</strong><span>Con una segunda versión para mejorar la legibilidad del código</span></a>
+        <a href="https://github.com/4GeeksAcademy/vanillajs-hello---Alba-cdlg----Generador-de-Nombres-de-Dominios"><em>JavaScript</em><strong>Generador de dominios</strong><span>Combinaciones con bucles</span></a>
+        <a href="https://github.com/4GeeksAcademy/exercise-conditional-profile-card---Alba-cdlg----Generador-de-un-perfil-condicional"><em>JavaScript</em><strong>Tarjeta de perfil condicional</strong><span>Renderizado según variables</span></a>
+        <a href="https://github.com/Alba-cdlg/Instagram-Photo-Feed-con-HTML-CSS"><em>HTML · CSS</em><strong>Instagram Photo Feed</strong><span>Maquetación de una galería</span></a>
+        <a href="https://github.com/Alba-cdlg/exercise-postcard"><em>HTML · CSS</em><strong>Postal</strong><span>Primer proyecto de maquetación</span></a>
+        <a href="https://github.com/4GeeksAcademy/Grupo-ADDJ--collaborative-html-website"><em>Git</em><strong>Web colaborativa</strong><span>Trabajo en equipo con ramas: navbar y tagline</span></a>
+        <a href="https://github.com/Alba-cdlg/4GeeksAcademy---Pull-Request---Albacdlg"><em>Git</em><strong>Primera pull request</strong><span>Contribución a un repositorio compartido</span></a>
+        <a href="https://github.com/Alba-cdlg/the-misspell-chalenge"><em>Terminal</em><strong>Reto de la terminal</strong><span>Comandos de línea de comandos</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacion" aria-labelledby="h-formacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// formación</p>
+      <h2 id="h-formacion">Formación</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="when">En curso · fin 11/2026</span>
+        <div>
+          <h3>Inteligencia Artificial Aplicada a la Empresa (280 h)</h3>
+          <p class="org">Ingeus · Especialidad oficial SEPE IFCT0019</p>
+          <p class="desc">Machine Learning (supervisado y no supervisado), aprendizaje por refuerzo, Deep Learning y Big Data; prácticas con Weka y Orange Data Mining.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">09/2026</span>
+        <div>
+          <h3>Workshop Harness Engineering</h3>
+          <p class="org">LIDR</p>
+          <p class="desc">Contexto, reglas, herramientas, validación automática y coordinación de agentes.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2026</span>
+        <div>
+          <h3>Desarrollo con IA – Programa con Agentes</h3>
+          <p class="org">BIG School</p>
+          <p class="desc">LLM, prompt engineering, RAG, agentes de código, revisión y seguridad.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">02/2026 – 04/2026</span>
+        <div>
+          <h3>Desarrollo de Aplicaciones con Java (120 h)</h3>
+          <p class="org">LideraK</p>
+          <p class="desc">Java y POO, JSP/Servlets, Struts 2, Spring MVC, Hibernate, SQL y arquitectura MVC.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">01/2025 – 07/2025</span>
+        <div>
+          <h3>Full-Stack Software Developer (360 h)</h3>
+          <p class="org">4Geeks Academy</p>
+          <p class="desc">HTML, CSS, Bootstrap, JavaScript, React, Python, Flask, APIs REST, SQL, SQLAlchemy, JWT, Jest y Git/GitHub. 27 proyectos entregados.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">09/2009 – 06/2012</span>
+        <div>
+          <h3>Diplomatura en Turismo</h3>
+          <p class="org">Universidad de Oviedo</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="contacto" aria-labelledby="h-contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// contacto</p>
+      <h2 id="h-contacto">Contacto</h2>
+    </div>
+    <div class="contact">
+      <div>
+        <p class="big">¿Tienes un puesto o unas prácticas en desarrollo web o IA aplicada?</p>
+        <p>Escríbeme por email o por LinkedIn. Puedo incorporarme ya, en Oviedo, Gijón, Avilés o en remoto.</p>
+      </div>
+      <dl>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:alba.cdelagrana@gmail.com">alba.cdelagrana@gmail.com</a><button class="copy" id="copy-email" type="button">Copiar</button></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/albacanedodelagrana">linkedin.com/in/albacanedodelagrana</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/Alba-cdlg">github.com/Alba-cdlg</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Alba Cañedo de la Grana · 2026</span>
+    <span class="mono">Oviedo · Asturias · Remoto</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-email');
+  btn.addEventListener('click', function () {
+    try {
+      navigator.clipboard.writeText('alba.cdelagrana@gmail.com').then(function () {
+        btn.textContent = 'Copiado';
+        setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+      }, function () { btn.textContent = 'Selecciona y copia'; });
+    } catch (e) { btn.textContent = 'Selecciona y copia'; }
+  });
+
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.grid .card');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
